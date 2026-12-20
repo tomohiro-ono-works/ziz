@@ -1,0 +1,23 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  python:
+    label: Python
+    module_file: python_connector.py
+    actions:
+      execute_python:
+        label: Python実行（ファイル）
+        generation: python.execute_python_file
+        category: transaction
+        fields:
+          file_path: {label: Pythonファイル, type: file, extension: .py, required: true}
+          output_variable: {label: 出力変数, type: text, default: result, required: true}
+      generate_loop:
+        label: 繰り返し文を生成
+        generation: python.generate_loop
+        category: transaction
+        fields:
+          mode: {label: 繰り返し対象, type: choice, choices: [count, dataframe], default: count, required: true}
+          count: {label: 繰り返す回数, type: integer, minimum: 0, default: 1}
+          input_variable: {label: 入力Dataframe, type: text}
+          body: {label: 繰り返す処理, type: textarea, default: '# ここに処理コードを入れてください'}

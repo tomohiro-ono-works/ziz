@@ -1,0 +1,43 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  duckdb:
+    label: DuckDB
+    module_file: duckdb_connector.py
+    actions:
+      create_db_file:
+        label: DBファイル作成
+        generation: duckdb.create_db_file
+        category: transaction
+        fields:
+          db_folder: {label: DBファイルの場所, type: folder, required: true}
+          db_file_name: {label: DBファイル名, type: text, default: sample.duckdb, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      execute_sql:
+        label: SQL実行（直接入力）
+        generation: duckdb.execute_sql
+        category: input
+        fields:
+          db_file: {label: DBファイル, type: file, required: true, extension: .duckdb}
+          sql: {label: SQL本文, type: textarea, required: true}
+          output_target: {label: 出力先（変数名・CSV/Excelファイル名・空欄でセル表示）, type: text, default: result}
+      execute_sql_file:
+        label: SQL実行（ファイル）
+        generation: duckdb.execute_sql_file
+        category: input
+        fields:
+          db_file: {label: DBファイル, type: file, extension: .duckdb, required: true}
+          sql_file: {label: SQLファイル, type: file_list, extension: .sql, required: true}
+          max_threads: {label: 同時実行数（複数ファイル時）, type: integer, default: 3, minimum: 1, required: true}
+          encoding: {label: 文字コード, type: choice, choices: [utf8, shift_jis, cp932], default: utf8, required: true}
+          output_variable: {label: 出力変数, type: text, default: result, required: true}
+      create_table:
+        label: テーブル作成
+        generation: duckdb.create_table
+        category: output
+        fields:
+          db_file: {label: DBファイル, type: file, extension: .duckdb, required: true}
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          table_name: {label: テーブル名, type: text, default: table1, required: true}
+          mode: {label: 作成モード, type: choice, choices: [新規作成, 置換], default: 新規作成, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}

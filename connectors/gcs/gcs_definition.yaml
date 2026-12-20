@@ -1,0 +1,26 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  gcs:
+    label: GCS
+    module_file: gcs_connector.py
+    actions:
+      upload_file:
+        label: ファイルをアップロード
+        generation: gcs.upload_file
+        category: transaction
+        fields:
+          file_path: {label: アップロードするファイル, type: file, required: true}
+          bucket_name: {label: バケット名, type: text, required: true}
+          object_name: {label: 保存先オブジェクト名（省略時はファイル名）, type: text}
+          output_variable: {label: 出力Dataframe, type: text, default: gcs_result, required: true}
+      download_file:
+        label: ファイルをダウンロード
+        generation: gcs.download_file
+        category: transaction
+        fields:
+          bucket_name: {label: バケット名, type: text, required: true}
+          object_name: {label: ダウンロードするオブジェクト名, type: text, required: true}
+          destination_folder: {label: 保存先フォルダー, type: folder, required: true}
+          filename: {label: 保存ファイル名（省略時はオブジェクトのファイル名）, type: text}
+          output_variable: {label: 出力Dataframe, type: text, default: gcs_result, required: true}

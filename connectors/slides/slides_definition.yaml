@@ -1,0 +1,36 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  slides:
+    label: スライド
+    module_file: slides_connector.py
+    actions:
+      markdown_to_pptx:
+        label: MarkdownをPPTXに変換
+        generation: slides.markdown_to_pptx
+        category: transaction
+        fields:
+          input_mode: {label: 入力方法, type: choice, choices: [text, file], default: text, required: true}
+          markdown_text: {label: Markdown本文, type: textarea}
+          markdown_file: {label: Markdownファイル, type: file, extension: .md}
+          style_path: {label: CSSファイル（任意）, type: file, extension: .css}
+          output_folder: {label: 保存先, type: folder, required: true}
+          filename: {label: PPTXファイル名, type: text, default: slides.pptx, required: true}
+      read_pptx:
+        label: PPTXから文字・画像を読み込む
+        generation: slides.read_pptx
+        category: input
+        fields:
+          pptx_file: {label: 入力PPTXファイル, type: file, extension: .pptx, required: true}
+          image_folder: {label: 画像ファイルの保存先（任意）, type: folder}
+          output_text_df: {label: 出力Dataframe（文字）, type: text, default: text_df, required: true}
+          output_images_df: {label: 出力Dataframe（画像と配置情報）, type: text, default: images_df, required: true}
+      place_pptx_images:
+        label: 画像をPPTXに配置する
+        generation: slides.place_pptx_images
+        category: output
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, default: images_df, required: true}
+          output_folder: {label: 保存先, type: folder, required: true}
+          filename: {label: PPTXファイル名, type: text, default: placed-images.pptx, required: true}
+          output_variable: {label: 保存したPPTXのパスを受け取る変数, type: text, default: result, required: true}

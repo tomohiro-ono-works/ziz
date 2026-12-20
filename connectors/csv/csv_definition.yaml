@@ -1,0 +1,30 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  csv:
+    label: CSV
+    module_file: csv_connector.py
+    actions:
+      import:
+        label: 読み込み
+        generation: csv.read_csv
+        category: input
+        fields:
+          file_path: {label: 入力ファイル, type: file, extension: .csv, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: df, required: true}
+          encoding: {label: 文字コード, type: choice, choices: [utf-8, utf-8-sig, cp932, sjis], default: utf-8}
+          delimiter: {label: 区切り文字, type: text, default: ','}
+          header_row: {label: ヘッダー行, type: integer, default: 1, minimum: 1}
+          data_start_row: {label: データ開始行, type: integer, default: 2, minimum: 1}
+          chunk_size: {label: 読込分割行数（0は一括）, type: integer, default: 50000, minimum: 0}
+          read_columns: {label: '読込列（例 A,C,F。空欄は全列）', type: text}
+      export:
+        label: 書き出し
+        generation: csv.write_csv
+        category: output
+        fields:
+          folder: {label: 保存先, type: folder, required: true}
+          filename: {label: ファイル名, type: text, default: output.csv, required: true}
+          input_variable: {label: 入力Dataframe, type: text, default: df, required: true}
+          encoding: {label: 文字コード, type: choice, choices: [utf-8-sig, utf-8, cp932, sjis], default: utf-8-sig}
+          delimiter: {label: 区切り文字, type: text, default: ','}

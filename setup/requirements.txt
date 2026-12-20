@@ -1,0 +1,3 @@
+-c constraints-windows-py314.txt
+pip==26.3.1
+ipykernel==7.4.0

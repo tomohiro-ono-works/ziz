@@ -1,0 +1,117 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  machine_learning:
+    label: 機械学習
+    module_file: machine_learning_connector.py
+    actions:
+      compare_classification:
+        label: モデル複数評価（分類）
+        generation: machine_learning.compare_classification
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          features: {"label":"数値説明変数","type":"textarea","required":true}
+          target: {"label":"正解ラベル列（0/1）","type":"text","required":true}
+          categories: {"label":"カテゴリ説明変数（任意）","type":"textarea"}
+          interactions: {"label":"数値変数とカテゴリ変数の交互作用を含める","type":"checkbox","default":false}
+          scale: {"label":"数値説明変数を標準化する","type":"checkbox","default":false}
+          algorithms: {"label":"候補モデル","type":"textarea","required":true}
+          model_settings: {"label":"モデルごとの固定値・探索候補（JSON）","type":"textarea","default":"{}"}
+          search: {"label":"探索方式","type":"choice","required":true,"default":"grid","choices":["grid","random"]}
+          n_trials: {"label":"ランダム探索の最大試行数（モデルごと）","type":"integer","required":true,"default":30,"minimum":1}
+          explore_features: {"label":"数値説明変数の組み合わせも探索する","type":"checkbox","default":false}
+          group_column: {"label":"同じ検証分割に入れるグループ列（任意）","type":"text"}
+          folds: {"label":"交差検証の分割数","type":"integer","required":true,"default":5,"minimum":2}
+          random_state: {"label":"乱数シード","type":"integer","required":true,"default":42,"minimum":0}
+          custom_metrics: {"label":"カスタム評価式（JSON）","type":"textarea","default":"{}"}
+          metric_functions: {"label":"カスタム評価関数（指標名とPython関数変数の対応をJSONで指定）","type":"textarea","default":"{}"}
+          metric: {"label":"候補の順位付けに使う指標","type":"text","required":true,"default":"f1"}
+          direction: {"label":"評価指標の方向","type":"choice","required":true,"default":"maximize","choices":["maximize","minimize"]}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"comparison_df"}
+      train_classification:
+        label: モデル定義＆学習（分類）
+        generation: machine_learning.train_classification
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          features: {"label":"数値説明変数","type":"textarea","required":true}
+          target: {"label":"正解ラベル列（0/1）","type":"text","required":true}
+          categories: {"label":"カテゴリ説明変数（任意）","type":"textarea"}
+          interactions: {"label":"数値変数とカテゴリ変数の交互作用を含める","type":"checkbox","default":false}
+          scale: {"label":"数値説明変数を標準化する","type":"checkbox","default":false}
+          algorithm: {"label":"使うモデル","type":"choice","required":true,"default":"fit_logistic_regression","choices":["fit_logistic_regression","fit_decision_tree","fit_random_forest"]}
+          params: {"label":"固定パラメータ（JSON）","type":"textarea","default":"{}"}
+          file_path: {"label":"モデルの保存先（任意）","type":"file","extension":".joblib"}
+          evaluate: {"label":"学習に加えて交差検証で評価する","type":"checkbox","default":false}
+          group_column: {"label":"同じ検証分割に入れるグループ列（任意）","type":"text"}
+          folds: {"label":"交差検証の分割数","type":"integer","required":true,"default":5,"minimum":2}
+          random_state: {"label":"乱数シード","type":"integer","required":true,"default":42,"minimum":0}
+          custom_metrics: {"label":"カスタム評価式（JSON）","type":"textarea","default":"{}"}
+          metric_functions: {"label":"カスタム評価関数（指標名とPython関数変数の対応をJSONで指定）","type":"textarea","default":"{}"}
+          output_model: {"label":"学習済みモデルの出力変数","type":"text","required":true,"default":"model"}
+          output_metrics_df: {"label":"出力Dataframe（平均・標準偏差）","type":"text","default":"metrics_df"}
+          output_validation_df: {"label":"出力Dataframe（分割別評価）","type":"text","default":"validation_df"}
+          output_predictions_df: {"label":"出力Dataframe（検証結果）","type":"text","default":"predictions_df"}
+      compare_regression:
+        label: モデル複数評価（予測）
+        generation: machine_learning.compare_regression
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          features: {"label":"数値説明変数","type":"textarea","required":true}
+          target: {"label":"目的変数","type":"text","required":true}
+          categories: {"label":"カテゴリ説明変数（任意）","type":"textarea"}
+          interactions: {"label":"数値変数とカテゴリ変数の交互作用を含める","type":"checkbox","default":false}
+          scale: {"label":"数値説明変数を標準化する","type":"checkbox","default":false}
+          algorithms: {"label":"候補モデル","type":"textarea","required":true}
+          model_settings: {"label":"モデルごとの固定値・探索候補（JSON）","type":"textarea","default":"{}"}
+          search: {"label":"探索方式","type":"choice","required":true,"default":"grid","choices":["grid","random"]}
+          n_trials: {"label":"ランダム探索の最大試行数（モデルごと）","type":"integer","required":true,"default":30,"minimum":1}
+          explore_features: {"label":"数値説明変数の組み合わせも探索する","type":"checkbox","default":false}
+          group_column: {"label":"同じ検証分割に入れるグループ列（任意）","type":"text"}
+          folds: {"label":"交差検証の分割数","type":"integer","required":true,"default":5,"minimum":2}
+          random_state: {"label":"乱数シード","type":"integer","required":true,"default":42,"minimum":0}
+          custom_metrics: {"label":"カスタム評価式（JSON）","type":"textarea","default":"{}"}
+          metric_functions: {"label":"カスタム評価関数（指標名とPython関数変数の対応をJSONで指定）","type":"textarea","default":"{}"}
+          metric: {"label":"候補の順位付けに使う指標","type":"text","required":true,"default":"mae"}
+          direction: {"label":"評価指標の方向","type":"choice","required":true,"default":"minimize","choices":["maximize","minimize"]}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"comparison_df"}
+      train_regression:
+        label: モデル定義＆学習（予測）
+        generation: machine_learning.train_regression
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          features: {"label":"数値説明変数","type":"textarea","required":true}
+          target: {"label":"目的変数","type":"text","required":true}
+          categories: {"label":"カテゴリ説明変数（任意）","type":"textarea"}
+          interactions: {"label":"数値変数とカテゴリ変数の交互作用を含める","type":"checkbox","default":false}
+          scale: {"label":"数値説明変数を標準化する","type":"checkbox","default":false}
+          algorithm: {"label":"使うモデル","type":"choice","required":true,"default":"fit_linear_regression","choices":["fit_linear_regression","fit_decision_tree","fit_random_forest"]}
+          params: {"label":"固定パラメータ（JSON）","type":"textarea","default":"{}"}
+          file_path: {"label":"モデルの保存先（任意）","type":"file","extension":".joblib"}
+          evaluate: {"label":"学習に加えて交差検証で評価する","type":"checkbox","default":false}
+          group_column: {"label":"同じ検証分割に入れるグループ列（任意）","type":"text"}
+          folds: {"label":"交差検証の分割数","type":"integer","required":true,"default":5,"minimum":2}
+          random_state: {"label":"乱数シード","type":"integer","required":true,"default":42,"minimum":0}
+          custom_metrics: {"label":"カスタム評価式（JSON）","type":"textarea","default":"{}"}
+          metric_functions: {"label":"カスタム評価関数（指標名とPython関数変数の対応をJSONで指定）","type":"textarea","default":"{}"}
+          output_model: {"label":"学習済みモデルの出力変数","type":"text","required":true,"default":"model"}
+          output_metrics_df: {"label":"出力Dataframe（平均・標準偏差）","type":"text","default":"metrics_df"}
+          output_validation_df: {"label":"出力Dataframe（分割別評価）","type":"text","default":"validation_df"}
+          output_predictions_df: {"label":"出力Dataframe（検証結果）","type":"text","default":"predictions_df"}
+      predict:
+        label: モデル適用
+        generation: machine_learning.predict
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          model: {"label":"学習済みモデルの変数","type":"text"}
+          file_path: {"label":"保存済みモデルのファイル","type":"file","extension":".joblib"}
+          trusted: {"label":"信頼できるモデルファイルであることを確認","type":"checkbox","default":false}
+          score_column: {"label":"出力スコア列名","type":"text","required":true,"default":"score"}
+          threshold: {"label":"二値分類の閾値","type":"text","required":true,"default":"0.5"}
+          group_column: {"label":"順位を付けるグループ列（任意）","type":"text"}
+          rank_column: {"label":"順位の出力列名","type":"text","required":true,"default":"rank"}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"predictions_df"}

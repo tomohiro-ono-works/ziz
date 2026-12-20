@@ -1,0 +1,27 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  slack:
+    label: Slack
+    module_file: slack_connector.py
+    actions:
+      send_message:
+        label: メッセージ送信
+        generation: slack.send_message
+        fields:
+          workspace: {label: ワークスペース, type: text, required: true}
+          channel: {label: チャンネル, type: text, required: true}
+          message: {label: メッセージ, type: textarea, required: true}
+          mode: {label: 送信方法, type: choice, choices: [今すぐ送信, 日時を指定], required: true}
+          scheduled_at: {label: 送信日時（YYYY-MM-DD HH:MM）, type: text}
+      set_markup_formatting:
+        label: マークアップ設定
+        generation: slack.set_markup_formatting
+        fields:
+          markup: {label: マークアップで書式設定, type: choice, choices: [有効, 無効], required: true}
+      set_defaults:
+        label: デフォルト設定
+        category: transaction
+        fields:
+          default_workspace: {label: 既定のワークスペース, type: text}
+          default_channel: {label: 既定のチャンネル, type: text}

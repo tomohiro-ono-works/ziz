@@ -1,0 +1,79 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  statistics:
+    label: 統計分析
+    module_file: statistics_connector.py
+    actions:
+      describe:
+        label: 基本統計量
+        generation: statistics.describe
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          columns: {"label":"分析対象列","type":"textarea","required":true}
+          group_columns: {"label":"グループ列","type":"textarea"}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"statistics_df"}
+      distribution:
+        label: 分布・度数分布
+        generation: statistics.distribution
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          columns: {"label":"分析対象列","type":"textarea","required":true}
+          group_columns: {"label":"グループ列","type":"textarea"}
+          bins: {"label":"ビン数","type":"integer","required":true,"default":10,"minimum":1}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"distribution_df"}
+      correlation:
+        label: 相関分析
+        generation: statistics.correlation
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          columns: {"label":"分析対象列","type":"textarea","required":true}
+          group_columns: {"label":"グループ列","type":"textarea"}
+          method: {"label":"相関係数","type":"choice","required":true,"default":"pearson","choices":["pearson","spearman","kendall"]}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"correlation_df"}
+      multicollinearity:
+        label: 多重共線性・VIF
+        generation: statistics.multicollinearity
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          columns: {"label":"分析対象列","type":"textarea","required":true}
+          group_columns: {"label":"グループ列","type":"textarea"}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"vif_df"}
+      compare_groups:
+        label: グループ間比較
+        generation: statistics.compare_groups
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          columns: {"label":"分析対象列","type":"textarea","required":true}
+          group_columns: {"label":"グループ列","type":"textarea","required":true}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"comparison_df"}
+      hypothesis_test:
+        label: 仮説検定
+        generation: statistics.hypothesis_test
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          column: {"label":"分析対象列","type":"text","required":true}
+          group_column: {"label":"グループ列","type":"text","required":true}
+          group_a: {"label":"比較対象A（文字列またはJSON値）","type":"text","required":true}
+          group_b: {"label":"比較対象B（文字列またはJSON値）","type":"text","required":true}
+          method: {"label":"検定方式","type":"choice","required":true,"default":"welch","choices":["welch","student","mannwhitney"]}
+          alternative: {"label":"対立仮説","type":"choice","required":true,"default":"two-sided","choices":["two-sided","less","greater"]}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"test_df"}
+      effect_size:
+        label: 効果量
+        generation: statistics.effect_size
+        category: trance
+        fields:
+          input_variable: {"label":"入力Dataframe","type":"text","required":true}
+          column: {"label":"分析対象列","type":"text","required":true}
+          group_column: {"label":"グループ列","type":"text","required":true}
+          group_a: {"label":"比較対象A（文字列またはJSON値）","type":"text","required":true}
+          group_b: {"label":"比較対象B（文字列またはJSON値）","type":"text","required":true}
+          method: {"label":"効果量方式","type":"choice","required":true,"default":"cohen_d","choices":["cohen_d","hedges_g","rank_biserial"]}
+          output_variable: {"label":"出力Dataframe","type":"text","required":true,"default":"effect_df"}

@@ -1,0 +1,39 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  excel:
+    label: Excel
+    module_file: excel_connector.py
+    actions:
+      read_excel:
+        label: 読み込み
+        generation: excel.read_excel
+        category: input
+        fields:
+          file_path: {label: 入力ファイル, type: file, extension: .xlsx, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: df, required: true}
+          chunk_size: {label: 読込分割行数, type: integer, default: 50000, minimum: 1}
+          sheet_name: {label: シート名, type: text, default: シート1, required: true}
+          header_row: {label: ヘッダー行, type: integer, default: 1, minimum: 1}
+          data_start_row: {label: データ開始行, type: integer, default: 2, minimum: 1}
+          read_columns: {label: '読込列（例 A,C,F。空欄は全列）', type: text}
+      read_excel_range:
+        label: 範囲読み込み
+        generation: excel.read_excel_ranges
+        category: input
+        fields:
+          file_path: {label: 入力ファイル, type: file, extension: .xlsx, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: df, required: true}
+          sheet_name: {label: シート名, type: text, default: シート1, required: true}
+          header_range: {label: ヘッダー範囲（例 B3:D3）, type: text, required: true}
+          data_range: {label: データ範囲（例 B7:D50）, type: text, required: true}
+      export:
+        label: 書き出し
+        generation: excel.write_excel
+        category: output
+        fields:
+          folder: {label: 保存先, type: folder, required: true}
+          filename: {label: ファイル名, type: text, default: output.xlsx, required: true}
+          input_variable: {label: 入力Dataframe, type: text, default: df, required: true}
+          sheet_name: {label: シート名, type: text, default: シート1, required: true}
+          mode: {label: 書き込みモード, type: choice, choices: [create_or_replace, create_or_insert], default: create_or_replace, required: true}

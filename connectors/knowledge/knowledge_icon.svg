@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16816B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Knowledge</title>
+  <path d="m6.5 7 3.8 3.4m3.4 0L17.5 7M12 14v3m-5.1 1.2 3.3-5m3.6 0 3.3 5"/>
+  <circle cx="12" cy="12" r="2.2"/>
+  <circle cx="5.5" cy="6" r="1.5"/>
+  <circle cx="18.5" cy="6" r="1.5"/>
+  <circle cx="5.5" cy="19" r="1.5"/>
+  <circle cx="12" cy="19" r="1.5"/>
+  <circle cx="18.5" cy="19" r="1.5"/>
+</svg>

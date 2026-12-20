@@ -1,0 +1,151 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  dataintegration:
+    label: データ統合
+    module_file: dataintegration_connector.py
+    actions:
+      apply_column_operations:
+        label: 列操作
+        generation: dataintegration.apply_column_operations
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: processed_df, required: true}
+          operations: {label: 列操作, type: textarea, required: true}
+      apply_data_operations:
+        label: 条件・値加工
+        generation: dataintegration.apply_data_operations
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: processed_df, required: true}
+          operations: {label: 処理, type: textarea, required: true}
+      sort_rows:
+        label: 行の並べ替え
+        generation: dataintegration.sort_rows
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: sorted_df, required: true}
+          operations: {label: 並べ替えの設定, type: textarea, required: true}
+      aggregate_rows:
+        label: 集計
+        generation: dataintegration.aggregate_rows
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: aggregated_df, required: true}
+          operations: {label: 集計の設定, type: textarea, required: true}
+      combine_frames:
+        label: 結合・差集合
+        generation: dataintegration.combine_frames
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe（左）, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: combined_df, required: true}
+          operations: {label: 結合の設定, type: textarea, required: true}
+      reshape_rows:
+        label: 構造変更
+        generation: dataintegration.reshape_rows
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: reshaped_df, required: true}
+          operations: {label: 構造変更の設定, type: textarea, required: true}
+      validate_integrity:
+        label: データの整合性を検証
+        generation: dataintegration.validate_integrity
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          check: {label: 検証方法, type: choice, choices: [primary_key, foreign_key, quantity, group_total], default: primary_key, required: true}
+          columns: {label: 対象列（1行に1列。数量条件では数量列1つ）, type: textarea, required: true}
+          reference_variable: {label: 入力Dataframe（参照先）, type: text}
+          reference_columns: {label: 参照先キー列（入力と同じ順で1行に1列）, type: textarea}
+          allow_null: {label: 入力のNULLを許可する, type: checkbox}
+          minimum: {label: 下限（任意）, type: text}
+          minimum_inclusive: {label: 下限と同じ値を許可する, type: checkbox, default: true}
+          maximum: {label: 上限（任意）, type: text}
+          maximum_inclusive: {label: 上限と同じ値を許可する, type: checkbox, default: true}
+          quantity_column: {label: 入力の集計対象列, type: text}
+          reference_quantity_column: {label: 参照先の集計対象列, type: text}
+          output_variable: {label: 出力Dataframe, type: text, default: integrity_df, required: true}
+      replace_fields_forrenamelist:
+        label: RENAMEリストで列名変更
+        generation: dataintegration.replace_fields_forrenamelist
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          file_path: {label: RENAMEリスト, type: file, extension: .csv, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: renamed_df, required: true}
+          remove_spaces: {label: 変更前に全角・半角スペースを削除, type: checkbox}
+          remove_newlines: {label: 変更前に改行を削除, type: checkbox}
+          to_halfwidth_alnum: {label: 変更前に全角英数字を半角に変換, type: checkbox}
+          symbols_to_snake: {label: 変更前に半角記号をアンダースコアに変換, type: checkbox}
+          exclude_japanese_columns: {label: 変更後に日本語を含む列を除外, type: checkbox}
+      rename_columns_regex:
+        label: 正規表現で列名変更
+        generation: dataintegration.rename_columns_regex
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: renamed_df, required: true}
+          file_path: {label: 正規表現のルールCSV, type: file, extension: .csv, required: true}
+          on_conflict: {label: 列名が重複したとき, type: choice, choices: [error, suffix], default: error, required: true}
+      rename_columns_offset:
+        label: 相対位置で列名変更
+        generation: dataintegration.rename_columns_offset
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: renamed_df, required: true}
+          file_path: {label: 相対位置のルールCSV, type: file, extension: .csv, required: true}
+          on_conflict: {label: 列名が重複したとき, type: choice, choices: [error, suffix], default: error, required: true}
+      replace_values_from_csv:
+        label: 変換表で値を一括置換
+        generation: dataintegration.replace_values_from_csv
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: processed_df, required: true}
+          mapping_file: {label: 変換表CSV, type: file, extension: .csv, required: true}
+          column: {label: 対象列, type: text, required: true}
+          unmatched: {label: 変換表にない値, type: choice, choices: [keep, error], default: keep, required: true}
+          new_column: {label: 結果の列名（空欄で対象列を更新）, type: text}
+      transform_dates:
+        label: 日付・日時の加工
+        generation: dataintegration.transform_dates
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: processed_df, required: true}
+          date_mode: {label: 加工方法, type: choice, choices: [date, year, year_month, fiscal_year, days_between], default: year_month, required: true}
+          column: {label: 日付列（日数を計算するときは開始日）, type: text, required: true}
+          end_column: {label: 終了日列, type: text}
+          fiscal_start: {label: 年度の開始月, type: integer, minimum: 1, default: 4}
+          new_column: {label: 結果の列名, type: text, default: 日付加工結果, required: true}
+      calculate_in_group:
+        label: グループ内で計算
+        generation: dataintegration.calculate_in_group
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: processed_df, required: true}
+          operation: {label: 計算方法, type: choice, choices: [cumulative_sum, row_number, rank, lag, difference, rolling_sum, rolling_mean], default: cumulative_sum, required: true}
+          column: {label: 計算対象列, type: text}
+          group_columns: {label: グループ列（1行に1列。空欄で表全体）, type: textarea}
+          order_columns: {label: 順序列（優先順に1行に1列。空欄で元の順序）, type: textarea}
+          direction: {label: 順序, type: choice, choices: [asc, desc], default: asc, required: true}
+          rank_method: {label: 同順位の扱い, type: choice, choices: [min, dense, first], default: min}
+          window_size: {label: 直近の行数（当該行を含む）, type: integer, minimum: 1, default: 3}
+          new_column: {label: 結果の列名, type: text, default: 計算結果, required: true}
+      split_to_rows:
+        label: 区切り文字で行に展開
+        generation: dataintegration.split_to_rows
+        category: trance
+        fields:
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: processed_df, required: true}
+          column: {label: 展開する列, type: text, required: true}
+          delimiter: {label: 区切り文字, type: text, default: ","}

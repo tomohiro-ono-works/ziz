@@ -1,0 +1,44 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  bigquery:
+    label: BigQuery
+    module_file: bigquery_connector.py
+    actions:
+      execute_sql:
+        label: SQL実行（直接入力）
+        generation: bigquery.execute_sql
+        category: input
+        fields:
+          project_id: {label: プロジェクトID, type: text, required: true}
+          sql: {label: SQL本文, type: textarea, required: true}
+          output_target: {label: 出力先（変数名・CSV/Excelファイル名・空欄でセル表示）, type: text, default: result}
+      execute_sql_file:
+        label: SQL実行（ファイル）
+        generation: bigquery.execute_sql_file
+        category: input
+        fields:
+          project_id: {label: プロジェクトID, type: text, required: true}
+          sql_file: {label: SQLファイル, type: file_list, extension: .sql, required: true}
+          max_threads: {label: 同時実行数（複数ファイル時）, type: integer, default: 3, minimum: 1, required: true}
+          encoding: {label: 文字コード, type: choice, choices: [utf8, shift_jis], default: utf8, required: true}
+      load_data:
+        label: データロード
+        generation: bigquery.load_data
+        category: output
+        fields:
+          project_id: {label: プロジェクトID, type: text, required: true}
+          dataset_id: {label: データセットID, type: text, required: true}
+          table_id: {label: テーブル名, type: text, required: true}
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          mode: {label: 書き込みモード, type: choice, choices: [新規／空テーブル, 追記, 置換], default: 新規／空テーブル, required: true}
+          schema_columns: {label: BigQueryスキーマ, type: text}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      set_defaults:
+        label: デフォルト設定
+        category: transaction
+        fields:
+          project_ids: {label: プロジェクト一覧（1行1件・先頭が既定値）, type: textarea}
+          project_id: {label: データセットを設定するプロジェクト, type: text}
+          dataset_ids: {label: データセット一覧（1行1件・先頭が既定値）, type: textarea}
+          default_folder: {label: ファイル選択の開始フォルダー, type: folder}

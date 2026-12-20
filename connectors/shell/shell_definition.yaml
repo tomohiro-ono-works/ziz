@@ -1,0 +1,15 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  shell:
+    label: Shell
+    module_file: shell_connector.py
+    actions:
+      execute_bat:
+        label: バッチファイル実行
+        generation: shell.execute_bat
+        category: transaction
+        fields:
+          file_path: {label: BATファイル, type: file, extension: .bat, required: true}
+          args: {label: 引数（JSON配列・省略可）, type: text}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}

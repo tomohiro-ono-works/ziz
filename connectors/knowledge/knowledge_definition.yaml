@@ -1,0 +1,101 @@
+version: 1
+output_template: "{connector}.{action}のコードを生成"
+connectors:
+  knowledge:
+    label: Knowledge
+    module_file: knowledge_connector.py
+    actions:
+      create_graph:
+        label: グラフ作成
+        generation: knowledge.create_graph
+        category: transaction
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      add_triples:
+        label: トリプル登録
+        generation: knowledge.add_triples
+        category: output
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      remove_triples:
+        label: トリプル削除
+        generation: knowledge.remove_triples
+        category: output
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          input_variable: {label: 入力Dataframe, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      search_graph:
+        label: グラフ検索
+        generation: knowledge.search_graph
+        category: input
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          subject: {label: 主語, type: text}
+          predicate: {label: 述語, type: text}
+          object: {label: 目的語, type: text}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      define_class:
+        label: クラス定義
+        generation: knowledge.define_class
+        category: transaction
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          class_uri: {label: class_uri, type: text, required: true}
+          label: {label: label, type: text, required: false}
+          parent_uri: {label: parent_uri, type: text, required: false}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      define_property:
+        label: プロパティ定義
+        generation: knowledge.define_property
+        category: transaction
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          property_uri: {label: property_uri, type: text, required: true}
+          domain_uri: {label: domain_uri, type: text, required: false}
+          range_uri: {label: range_uri, type: text, required: false}
+          property_type: {label: property_type, type: choice, choices: [object, datatype], default: object, required: true}
+          label: {label: label, type: text, required: false}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      search_ontology:
+        label: オントロジー検索
+        generation: knowledge.search_ontology
+        category: input
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          subject: {label: 主語, type: text}
+          predicate: {label: 述語, type: text}
+          object: {label: 目的語, type: text}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      list_ancestors:
+        label: 上位クラス検索
+        generation: knowledge.list_ancestors
+        category: input
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          class_uri: {label: class_uri, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      validate_ontology:
+        label: 整合性検証
+        generation: knowledge.validate_ontology
+        category: transaction
+        fields:
+          db_file: {label: DuckDBファイル（絶対パス）, type: text, required: true}
+          output_variable: {label: 出力Dataframe, type: text, default: result, required: true}
+      resolve_dependencies:
+        label: 依存先と処理順を取得
+        generation: knowledge.resolve_dependencies
+        category: transaction
+        fields:
+          db_file: {label: DuckDBファイル, type: file, required: true}
+          graph_uri: {label: 対象グラフのURI, type: text, default: 'urn:zizai:knowledge', required: true}
+          root_uris: {label: 起点のURI（1行に1件）, type: textarea, required: true}
+          dependency_uri: {label: 依存関係のプロパティURI（依存元から依存先へ）, type: text, required: true}
+          registration_uri: {label: 登録済みの判定に使うプロパティURI（任意）, type: text}
+          max_depth: {label: 探索する深さの上限, type: integer, minimum: 0, default: 100}
+          max_nodes: {label: 探索するノード数の上限, type: integer, minimum: 1, default: 10000}
+          max_edges: {label: 探索する依存関係数の上限, type: integer, minimum: 1, default: 50000}
+          output_variable: {label: 探索結果の変数名, type: text, default: dependency_result, required: true}
