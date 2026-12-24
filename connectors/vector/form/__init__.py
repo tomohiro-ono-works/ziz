@@ -18,8 +18,7 @@ def form_controls(form):
     return Controls(form)
 
 
-def run_cell_magic(line, query):
-    """Search an existing Vector collection with the complete cell body."""
+def parse_search(line, query):
     usage = '%%vec の後にコレクション名、または .vector.duckdb ファイルと任意のコレクション名を指定してください。'
     try:
         arguments = shlex.split(line, posix=False)
@@ -28,7 +27,7 @@ def run_cell_magic(line, query):
     if len(arguments) not in (1, 2):
         raise ValueError(usage)
     reference, *names = [arg[1:-1] if arg.startswith(('"', "'")) else arg for arg in arguments]
-    path = Path(reference).expanduser()
+    path = Path(reference)
     suffix = '.vector.duckdb'
     is_db_file = path.name.endswith(suffix)
     if not is_db_file and (names or not re.fullmatch(r'[\w-]+', reference)):
@@ -38,13 +37,22 @@ def run_cell_magic(line, query):
         raise ValueError('指定したコレクション名が .vector.duckdb ファイルの名前と一致しません。')
     if not query.strip():
         raise ValueError('%%vec の次の行に検索文を入力してください。')
+    return collection, reference if is_db_file else None
 
+
+def search_collection(collection, query, *, db_file=None):
+    """Resolve the collection folder at execution time and search the full query."""
     import vector_connector
 
-    if is_db_file:
-        folder = path.parent
+    if db_file is not None:
+        folder = Path(db_file).expanduser().parent
     elif workspace := WorkspacePaths.current():
         folder = workspace.vector_db
     else:
         folder = Path(vector_connector.__file__).resolve().parent / DEFAULT_PATHS['db_folder']
     return vector_connector.search_vector_db(folder, collection, query)
+
+
+def run_cell_magic(line, query):
+    collection, db_file = parse_search(line, query)
+    return search_collection(collection, query, db_file=db_file)

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ziz 個人環境のセットアップ</title>
+  <style>
+    :root {
+      --canvas: #f0f1fb;
+      --paper: #fff;
+      --ink: #222640;
+      --accent: #4944a3;
+      --line: #dcdcf0;
+      --tint: #e9e8fa;
+    }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 1rem/1.8 system-ui, sans-serif; }
+    main { max-width: 49rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    header, .slides > li, .next {
+      padding: clamp(1.1rem, 4vw, 2.4rem);
+      border-radius: 1rem;
+    }
+    header { color: white; background: var(--accent); }
+    h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 2.4rem); line-height: 1.35; }
+    .slides {
+      display: grid;
+      gap: 1.4rem;
+      margin: 1.4rem 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    .slides > li {
+      min-width: 0;
+      counter-increment: step;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 .3rem 1rem #27235914;
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      line-height: 1.4;
+    }
+    h2::before {
+      content: counter(step);
+      flex: 0 0 2rem;
+      text-align: center;
+      line-height: 2rem;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--accent);
+      font-size: .95rem;
+    }
+    p { margin: 0 0 .8rem; }
+    p:last-child { margin-bottom: 0; }
+    .lead { margin-bottom: 1.6rem; color: #484b68; }
+    .flow { margin: 0 0 .8rem; padding: 0; list-style: none; counter-reset: operation; }
+    .flow:last-child { margin-bottom: 0; }
+    .flow > li { position: relative; margin-bottom: .55rem; padding-inline-start: 1.8em; counter-increment: operation; }
+    .flow > li::before {
+      content: counter(operation);
+      position: absolute;
+      inset-inline-start: 0;
+      top: .25em;
+      width: 1.25em;
+      line-height: 1.25;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      text-align: center;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .flow .image-slot { margin: .55rem 0 .75rem; }
+    .info {
+      position: relative;
+      margin: .55rem 0 .85rem;
+      padding: .65rem .8rem .65rem 2.25rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: #f5f5fc;
+    }
+    .info::before {
+      content: "ⓘ";
+      position: absolute;
+      inset-inline-start: .8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .info pre:last-child { margin-bottom: 0; }
+    mark { padding: .1em .22em; border-radius: .2em; background: #fce7f3; color: #9d174d; }
+    p code, .flow code { overflow-wrap: anywhere; }
+    pre {
+      margin: 0 0 .9rem;
+      padding: .7rem .9rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      color: #fff;
+      background: #111;
+    }
+    .image-slot {
+      display: grid;
+      min-height: 6rem;
+      place-items: center;
+      margin: 0 0 1rem;
+      border: 2px dashed var(--line);
+      border-radius: .5rem;
+      color: #555478;
+      background: #f8f8fd;
+    }
+    .image-slot img { display: block; max-width: 100%; height: auto; }
+    .next { background: var(--tint); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ziz 個人環境のセットアップ</h1>
+  </header>
+  <ol class="slides" role="list">
+    <li>
+      <h2>案内の表示</h2>
+      <p class="lead">このセットアップ案内をChromeで開きます。</p>
+      <ol class="flow">
+        <li>エクスプローラーで <code>初回セットアップ.html</code> を <mark>右クリック</mark>。</li>
+        <li><mark>「プログラムから開く」</mark>を選択。</li>
+        <li><mark>「Google Chrome」</mark>を選択。</li>
+      </ol>
+    </li>
+    <li>
+      <h2>配布ZIPの展開</h2>
+      <p class="lead">配布ZIPを展開し、セットアップに使うファイルを取り出します。</p>
+      <aside class="info" aria-label="推奨展開先">
+        <p>推奨展開先は次のとおりです。</p>
+        <pre><code>%LOCALAPPDATA%\Programs\</code></pre>
+      </aside>
+      <ol class="flow">
+        <li>エクスプローラーのアドレス欄に上のパスを貼り付けて <mark>Enter</mark>。表示されたパスを <mark>コピー</mark>。</li>
+        <li>配布ZIPを <mark>右クリック</mark>。</li>
+        <li><mark>「すべて展開」</mark>を選択。</li>
+        <li>コピーしたパスを展開先に貼り付けて <mark>「展開」</mark>。</li>
+      </ol>
+    </li>
+    <li>
+      <h2>個人環境の作成</h2>
+      <p class="lead"><code>setup.bat</code> を実行し、個人環境を準備します。</p>
+      <aside class="info" aria-label="setup.batの場所">
+        <p><code>setup.bat</code> は、展開後の <code>dist</code>、<code>setup</code>、<code>connectors</code> と同じ階層にあります。</p>
+        <p>次のパスは、GitHubの <code>main</code> のZIPを推奨展開先に展開した場合の例です。</p>
+        <pre><code>%LOCALAPPDATA%\Programs\ziz-main\setup.bat</code></pre>
+        <p>展開したフォルダ名が異なる場合は、<code>ziz-main</code> を実際の名前に読み替えます。</p>
+      </aside>
+      <ol class="flow">
+        <li><code>setup.bat</code> を <mark>ダブルクリック</mark>。</li>
+        <li><strong>「セットアップが完了しました」</strong> と表示されたら、コマンドプロンプトを <mark>閉じる</mark>。</li>
+      </ol>
+    </li>
+    <li>
+      <h2>VS Code拡張機能のインストール</h2>
+      <p class="lead">配布物に入っているVSIXを、VS Codeにインストールします。</p>
+      <ol class="flow">
+        <li>VS Codeを起動し、画面左側の <mark>「拡張機能」</mark>をクリック。
+          <p class="image-slot">[画像]</p>
+        </li>
+        <li>拡張機能ビューの右上の <mark>「…」</mark>をクリック。</li>
+        <li><mark>「VSIXからのインストール…」</mark>を選択。</li>
+        <li>展開先の <code>dist</code> フォルダにある <mark><code>.vsix</code></mark> を選択。
+          <p class="image-slot">[画像]</p>
+        </li>
+      </ol>
+      <aside class="info" aria-label="インストールの確認">
+        <p>拡張機能の一覧に <strong>ziz Notebook Integration</strong> が表示されれば完了です。</p>
+      </aside>
+    </li>
+    <li>
+      <h2>VS CodeのPythonスニペット登録</h2>
+      <p class="lead">Pythonセルで <code>zz_</code> の候補を呼び出せるようにします。</p>
+      <aside class="info" aria-label="スニペットの設定ファイル">
+        <p><code>zizai-notebook.code-snippets</code> は、<code>zz_</code> で呼び出す候補を定義するVS Codeの設定ファイルです。拡張子は <code>.code-snippets</code> です。</p>
+      </aside>
+      <ol class="flow">
+        <li>展開先から <code>setup\zizai-notebook.code-snippets</code> を <mark>コピー</mark>。</li>
+        <li>エクスプローラーのアドレス欄に <code>%APPDATA%\Code\User\snippets</code> を入力して <mark>Enter</mark>。
+          <aside class="info" aria-label="snippetsフォルダがない場合">
+            <p><code>%APPDATA%\Code\User</code> の下に <code>snippets</code> フォルダを <mark>作成</mark>します。</p>
+          </aside>
+        </li>
+        <li>コピーしたファイルを <mark>貼り付け</mark>。
+          <aside class="info" aria-label="既存スニペットの扱い">
+            <p>同名ファイルに独自のスニペットがある場合は、配布ファイルから必要な項目を既存のファイルに <mark>追加</mark>します。</p>
+          </aside>
+        </li>
+      </ol>
+    </li>
+  </ol>
+  <footer class="next">
+    <p><strong>⑥ zizの設定</strong></p>
+    <p class="lead">Notebookで個人環境を選び、動作を確認します。</p>
+    <p>展開先の <code>setup\setup-ziz.ipynb</code> をVS Codeで <mark>開く</mark>。</p>
+  </footer>
+</main>
+</body>
+</html>

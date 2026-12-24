@@ -42,7 +42,7 @@ def _convert_with_diagrams(markdown, target, source_dir, style_path):
     bundled = Path(__file__).with_name('zizai_slides') / '__init__.py'
     resolved = find_spec('zizai_slides')
     if resolved is None or not resolved.origin or Path(resolved.origin).resolve() != bundled.resolve():
-        raise ImportError('ZizAIに登録したスライドコネクタの同梱エンジンを読み込めません。')
+        raise ImportError('zizに登録したスライドコネクタの同梱エンジンを読み込めません。')
 
     deck = slide_bridge.compile_deck(markdown, source_dir=source_dir)
     if len(deck['slides']) > 100:

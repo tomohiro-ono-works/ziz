@@ -5,8 +5,6 @@ from ...connector_forms.controls import FormControls
 
 FILE_PATH_GENERATIONS = ('csv.read_csv',)
 
-MAGIC_NAME = 'csv'
-
 OUTPUT_SUFFIX = '.csv'
 
 ROW_PREVIEW_FIELDS = {'import': {'encoding': 'choice', 'delimiter': 'text'}}

@@ -5,7 +5,7 @@ from threading import Lock
 
 import pandas as pd
 from google.cloud import bigquery
-from zizai.core.sql_files import DEFAULT_MAX_THREADS, run_sql_file_batch
+from zizai.core.sql_files import DEFAULT_MAX_THREADS, read_sql_file, run_sql_file_batch
 from zizai.core.tabular import TabularOperations
 
 
@@ -73,17 +73,17 @@ def execute_sql(project_id, sql, *, schema=None, maximum_bytes_billed=None):
                         table_id=getattr(destination, 'table_id', None), rows=job.num_dml_affected_rows)
 
 
-def execute_sql_file(project_id, sql_file, *, encoding='utf8', schema=None, maximum_bytes_billed=None):
+def execute_sql_file(project_id, sql_file, *, encoding='utf8', schema=None, maximum_bytes_billed=None, params=None):
     """Read the selected SQL file locally, then run it as GoogleSQL."""
-    return execute_sql(project_id, Path(sql_file).read_text(encoding=encoding),
+    return execute_sql(project_id, read_sql_file(sql_file, encoding=encoding, params=params),
                        schema=schema, maximum_bytes_billed=maximum_bytes_billed)
 
 
 def execute_sql_files(project_id, sql_files, *, encoding='utf8', max_threads=DEFAULT_MAX_THREADS,
-                      schema=None, maximum_bytes_billed=None):
+                      schema=None, maximum_bytes_billed=None, params=None):
     """Run independent GoogleSQL files concurrently and return results by path."""
     execute = partial(execute_sql, project_id, schema=schema, maximum_bytes_billed=maximum_bytes_billed)
-    return run_sql_file_batch(sql_files, execute, encoding=encoding, max_threads=max_threads)
+    return run_sql_file_batch(sql_files, execute, encoding=encoding, max_threads=max_threads, params=params)
 
 
 def display_sql_file_results(result):

@@ -1,0 +1,146 @@
+{
+  "ziz 共通フォーム": {
+    "scope": "python",
+    "prefix": "zz_form",
+    "body": [
+      "%ziz_form"
+    ],
+    "description": "共通フォームを開く"
+  },
+  "ziz 設定ファイルでフォーム": {
+    "scope": "python",
+    "prefix": "zz_form_yaml",
+    "body": [
+      "%ziz_form \"${1:forms.yaml}\""
+    ],
+    "description": "フォームの設定ファイルを指定"
+  },
+  "ziz 案件フォルダの準備": {
+    "scope": "python",
+    "prefix": "zz_init",
+    "body": [
+      "%ziz init"
+    ],
+    "description": "案件のフォルダと初期設定を作成"
+  },
+  "ziz 案件セットアップ": {
+    "scope": "python",
+    "prefix": "zz_setup",
+    "body": [
+      "%ziz setup"
+    ],
+    "description": "案件で使うコネクタと実行環境を設定"
+  },
+  "ziz 案件用の仮想環境": {
+    "scope": "python",
+    "prefix": "zz_env",
+    "body": [
+      "%ziz env create"
+    ],
+    "description": "案件専用の仮想環境とカーネルを作成"
+  },
+  "ziz Python書き出し": {
+    "scope": "python",
+    "prefix": "zz_export",
+    "body": [
+      "%export"
+    ],
+    "description": "保存済みのNotebookをPythonに書き出す"
+  },
+  "ziz BigQuery SQL": {
+    "scope": "python",
+    "prefix": "zz_bq_sql",
+    "body": [
+      "%%bq --project-id \"${1|project-id-1,project-id-2,project-id-3|}\" > ${2:df}",
+      "${0:SELECT 1 AS value}"
+    ],
+    "description": "BigQueryのプロジェクトを選び、セルの2行目からSQLを記入"
+  },
+  "ziz BigQuery SQLファイル": {
+    "scope": "python",
+    "prefix": "zz_bq_file",
+    "body": [
+      "%bq --project-id \"${1|project-id-1,project-id-2,project-id-3|}\" \"${2:集計.sql}\" > ${3:df}"
+    ],
+    "description": "BigQueryのプロジェクトを選び、SQLファイル1件のパスを入力"
+  },
+  "ziz BigQuery 複数SQLファイル": {
+    "scope": "python",
+    "prefix": "zz_bq_files",
+    "body": [
+      "%bq --project-id \"${1|project-id-1,project-id-2,project-id-3|}\" \"${2:売上.sql}\" \"${3:在庫.sql}\" --max-threads ${4:3} > ${5:results}"
+    ],
+    "description": "BigQueryのプロジェクトを選び、複数のSQLファイルのパスと同時実行数を入力"
+  },
+  "ziz BigQuery テーブルの参照": {
+    "scope": "python",
+    "prefix": "zz_bq_table",
+    "body": [
+      "%%bq --project-id \"${1|project-id-1,project-id-2,project-id-3|}\" > ${4:df}",
+      "SELECT *",
+      "FROM `$1.${2|dataset_1,dataset_2,dataset_3|}.${3:table_name}`",
+      "LIMIT 10",
+      "$0"
+    ],
+    "description": "BigQueryのプロジェクトとデータセットを選び、テーブル名を入力"
+  },
+  "ziz DuckDB SQL": {
+    "scope": "python",
+    "prefix": "zz_duck_sql",
+    "body": [
+      "%%duck --db-file \"${1|集計.duckdb,検証.duckdb,分析.duckdb|}\" > ${2:df}",
+      "${0:SELECT 1 AS value}"
+    ],
+    "description": "DuckDBのDBファイルを選び、セルの2行目からSQLを記入"
+  },
+  "ziz DuckDB SQLファイル": {
+    "scope": "python",
+    "prefix": "zz_duck_file",
+    "body": [
+      "%duck --db-file \"${1|集計.duckdb,検証.duckdb,分析.duckdb|}\" \"${2:集計.sql}\" > ${3:df}"
+    ],
+    "description": "DuckDBのDBファイルを選び、SQLファイル1件のパスを入力"
+  },
+  "ziz DuckDB 複数SQLファイル": {
+    "scope": "python",
+    "prefix": "zz_duck_files",
+    "body": [
+      "%duck --db-file \"${1|集計.duckdb,検証.duckdb,分析.duckdb|}\" \"${2:売上.sql}\" \"${3:在庫.sql}\" --max-threads ${4:3} > ${5:results}"
+    ],
+    "description": "DuckDBのDBファイルを選び、複数のSQLファイルのパスと同時実行数を入力"
+  },
+  "ziz GCSアップロード": {
+    "scope": "python",
+    "prefix": "zz_gcs_upload",
+    "body": [
+      "%gcs \"gs://${1|bucket-1,bucket-2,bucket-3|}/${2:report.csv}\" < \"${3:送信.csv}\""
+    ],
+    "description": "ローカルの1ファイルをGCSへアップロード"
+  },
+  "ziz GCSダウンロード": {
+    "scope": "python",
+    "prefix": "zz_gcs_download",
+    "body": [
+      "%gcs \"gs://${1|bucket-1,bucket-2,bucket-3|}/${2:report.csv}\" > \"${3:受信.csv}\""
+    ],
+    "description": "GCSの1ファイルをローカルへダウンロード"
+  },
+  "ziz コレクションのベクトル検索": {
+    "scope": "python",
+    "prefix": "zz_vec",
+    "body": [
+      "%%vec ${1|社内FAQ,商品情報,操作手順|}",
+      "${0:検索文}"
+    ],
+    "description": "コレクション名でベクトル検索"
+  },
+  "ziz DBファイルのベクトル検索": {
+    "scope": "python",
+    "prefix": "zz_vec_file",
+    "body": [
+      "%%vec \"${1|社内FAQ.vector.duckdb,商品情報.vector.duckdb,操作手順.vector.duckdb|}\"",
+      "${0:検索文}"
+    ],
+    "description": "DBファイルのパスを指定してベクトル検索"
+  }
+}

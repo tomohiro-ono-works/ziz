@@ -1,5 +1,6 @@
 """Generate GCS transfer calls and handle the %gcs line magic."""
 import ast
+from keyword import iskeyword
 import os
 import re
 from unicodedata import normalize
@@ -21,25 +22,7 @@ def _unquote(token):
     return token[1:-1] if token.startswith(('"', "'")) else token
 
 
-def _local_path(token, namespace):
-    if not token.startswith('$'):
-        path = _unquote(token)
-    else:
-        name = normalize('NFKC', token[1:])
-        if not name.isidentifier():
-            raise ValueError('Python変数は $変数名 の形式で指定してください。')
-        if name not in namespace:
-            raise ValueError(f'Python変数 {name} が未定義です。')
-        try:
-            path = os.fspath(namespace[name])
-        except TypeError as error:
-            raise ValueError(f'Python変数 {name} にはファイルパスを設定してください。') from error
-    if not isinstance(path, str) or not path.strip() or any(character in path for character in '\r\n\0'):
-        raise ValueError('有効なローカルファイルのパスを指定してください。')
-    return path
-
-
-def run_line_magic(line, namespace):
+def parse_transfer(line):
     match = _TRANSFER.fullmatch(line.strip())
     if match is None:
         raise ValueError('アップロードは %gcs "gs://バケット/オブジェクト" < "ローカルファイル"、'
@@ -49,7 +32,21 @@ def run_line_magic(line, namespace):
     bucket, _, object_name = uri.removeprefix('gs://').partition('/')
     if not uri.startswith('gs://') or not bucket or not object_name.strip():
         raise ValueError('GCS URIは gs://バケット/オブジェクト の形式で指定してください。')
-    path = _local_path(file_token, namespace)
+    is_variable = file_token.startswith('$')
+    path = normalize('NFKC', file_token[1:]) if is_variable else _unquote(file_token)
+    if is_variable and (not path.isidentifier() or iskeyword(path)):
+        raise ValueError('Python変数は $変数名 の形式で指定してください。')
+    return bucket, object_name, direction, path, is_variable
+
+
+def transfer_file(bucket, object_name, direction, path):
+    """Run an explicitly selected upload or download with the current credentials."""
+    try:
+        path = os.fspath(path)
+    except TypeError as error:
+        raise ValueError('有効なローカルファイルのパスを指定してください。') from error
+    if not isinstance(path, str) or not path.strip() or any(character in path for character in '\r\n\0'):
+        raise ValueError('有効なローカルファイルのパスを指定してください。')
     folder, filename = os.path.split(path)
     if not filename or filename in ('.', '..'):
         raise ValueError('ローカルパスはファイル名まで指定してください。')
@@ -58,7 +55,18 @@ def run_line_magic(line, namespace):
 
     if direction == '<':
         return gcs_connector.upload_file(path, bucket, object_name=object_name)
-    return gcs_connector.download_file(bucket, object_name, destination_folder=folder or '.', filename=filename)
+    if direction == '>':
+        return gcs_connector.download_file(bucket, object_name, destination_folder=folder or '.', filename=filename)
+    raise ValueError('転送方向には < または > を指定してください。')
+
+
+def run_line_magic(line, namespace):
+    bucket, object_name, direction, path, is_variable = parse_transfer(line)
+    if is_variable:
+        if path not in namespace:
+            raise ValueError(f'Python変数 {path} が未定義です。')
+        path = namespace[path]
+    return transfer_file(bucket, object_name, direction, path)
 
 
 def generate(kind, values, module_path):

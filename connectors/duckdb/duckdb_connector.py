@@ -4,7 +4,7 @@ from functools import partial
 from pathlib import Path
 
 import duckdb
-from zizai.core.sql_files import DEFAULT_MAX_THREADS, run_sql_file_batch
+from zizai.core.sql_files import DEFAULT_MAX_THREADS, read_sql_file, run_sql_file_batch
 from zizai.core.tabular import TabularOperations
 
 
@@ -62,15 +62,16 @@ def execute_sql(db_file, sql):
     return TabularOperations.attach_dataframe_schema(result)
 
 
-def execute_sql_file(db_file, sql_file, *, encoding='utf8'):
+def execute_sql_file(db_file, sql_file, *, encoding='utf8', params=None):
     """Read the selected script in Python, then run it with the same SQL settings."""
-    return execute_sql(db_file, Path(sql_file).read_text(encoding=encoding))
+    return execute_sql(db_file, read_sql_file(sql_file, encoding=encoding, params=params))
 
 
-def execute_sql_files(db_file, sql_files, *, encoding='utf8', max_threads=DEFAULT_MAX_THREADS):
+def execute_sql_files(db_file, sql_files, *, encoding='utf8', max_threads=DEFAULT_MAX_THREADS, params=None):
     """Run independent SQL files using separate restricted connections."""
     path = _existing_db_path(db_file)
-    return run_sql_file_batch(sql_files, partial(execute_sql, path), encoding=encoding, max_threads=max_threads)
+    return run_sql_file_batch(sql_files, partial(execute_sql, path), encoding=encoding,
+                              max_threads=max_threads, params=params)
 
 
 def create_table(db_file, data, table_name='table1', *, replace=False):

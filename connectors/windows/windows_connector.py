@@ -1,4 +1,4 @@
-"""Windows file and explicit screen actions for ZizAI notebooks."""
+"""Windows file and explicit screen actions for ziz notebooks."""
 import ctypes
 from ctypes import wintypes
 from datetime import datetime, timezone
